@@ -1,0 +1,7 @@
+# Preserve the vendored LF files exactly for package.ps1's hash checks.
+* text=auto eol=lf
+*.cmd text eol=crlf
+third_party/qrcodegen.c text eol=lf
+third_party/qrcodegen.h text eol=lf
+*.png binary
+*.ico binary

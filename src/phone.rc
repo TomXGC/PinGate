@@ -1,0 +1,21 @@
+#pragma code_page(65001)
+#include <windows.h>
+#include "resource.h"
+LANGUAGE LANG_CHINESE, SUBLANG_CHINESE_SIMPLIFIED
+#define PINGATE_DLL
+#ifndef PINGATE_LAYOUT
+#include "version.rc2"
+#endif
+IDD_PHONE DIALOGEX 0, 0, 245, 136
+STYLE DS_SETFONT | DS_CENTER | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "PinGate  ·  手机验证"
+FONT 10, "Microsoft YaHei UI", 400, 0, 134
+BEGIN
+    LTEXT "输入 6 位动态码", ID_HEADING, 14, 12, 152, 18
+    RTEXT "90 秒", ID_TIMEOUT, 156, 13, 75, 14
+    LTEXT "打开 Microsoft Authenticator，找到 PinGate 下的 Windows。", ID_BODY, 14, 31, 217, 20
+    EDITTEXT ID_CODE, 14, 54, 217, 21, ES_NUMBER | ES_CENTER | ES_PASSWORD | ES_AUTOHSCROLL | WS_TABSTOP
+    LTEXT "", ID_RESULT, 14, 80, 217, 21
+    PUSHBUTTON "取消", IDCANCEL, 91, 104, 65, 22
+    DEFPUSHBUTTON "验证", IDOK, 162, 104, 69, 22
+END

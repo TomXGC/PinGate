@@ -1,0 +1,4 @@
+LIBRARY PinGate
+EXPORTS
+    DllCanUnloadNow PRIVATE
+    DllGetClassObject PRIVATE

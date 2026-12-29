@@ -1,0 +1,76 @@
+#pragma code_page(65001)
+#include <windows.h>
+#include "resource.h"
+LANGUAGE LANG_CHINESE, SUBLANG_CHINESE_SIMPLIFIED
+#include "version.rc2"
+IDR_PLUGIN RCDATA "build\\PinGate.dll"
+#ifdef PG_COMPAT
+IDR_BASELINE RCDATA "build\\previous\\PinGate.dll"
+#endif
+IDI_APP ICON "build\\pingate.ico"
+
+IDD_HOME DIALOGEX 0, 0, 320, 218
+STYLE DS_SETFONT | DS_CENTER | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX
+CAPTION "PinGate  ·  Windows 登录保护"
+FONT 10, "Microsoft YaHei UI", 400, 0, 134
+BEGIN
+    ICON IDI_APP, -1, 16, 14, 24, 24
+    LTEXT "锁屏保护设置", ID_HEADING, 43, 10, 235, 18
+    LTEXT "手动开启    /    Microsoft Authenticator", -1, 44, 28, 259, 14
+    CONTROL "", ID_DIVIDER, "Static", SS_ETCHEDHORZ, 16, 46, 288, 1
+    LTEXT "正在检查登录组件", ID_BADGE, 16, 55, 288, 15
+    LTEXT "", ID_DETAIL, 16, 72, 288, 24
+    LTEXT "", ID_BODY, 16, 100, 288, 32
+    LTEXT "", ID_RESULT, 16, 134, 288, 21
+    PUSHBUTTON "扫码体验", ID_PREVIEW, 16, 160, 84, 22
+    PUSHBUTTON "刷新状态", ID_RUNTEST, 106, 160, 78, 22
+    DEFPUSHBUTTON "绑定与试用", ID_INSTALL, 190, 160, 114, 22
+    PUSHBUTTON "保护 PIN 入口", ID_MODE, 190, 160, 114, 22
+    PUSHBUTTON "卸载插件", ID_REMOVE, 16, 188, 84, 20
+    PUSHBUTTON "关闭", IDCANCEL, 241, 188, 63, 20
+END
+IDD_PAIR DIALOGEX 0, 0, 345, 198
+STYLE DS_SETFONT | DS_CENTER | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "PinGate  ·  Microsoft Authenticator"
+FONT 10, "Microsoft YaHei UI", 400, 0, 134
+BEGIN
+    LTEXT "绑定手机", ID_HEADING, 14, 10, 315, 19
+    CONTROL "", ID_QR, "Static", SS_OWNERDRAW, 9, 29, 137, 118
+    LTEXT "在 Microsoft Authenticator 中点「+」，选「其他帐户」，扫描左侧二维码。", ID_INSTRUCTION, 153, 34, 178, 36
+    LTEXT "输入 PinGate 的 6 位动态码", -1, 153, 76, 178, 15
+    EDITTEXT ID_CODE, 153, 91, 177, 21, ES_NUMBER | ES_CENTER | ES_AUTOHSCROLL | WS_TABSTOP | WS_BORDER
+    LTEXT "", ID_RESULT, 153, 116, 178, 30
+    LTEXT "二维码包含密钥，请勿截图或分享。", ID_DETAIL, 13, 150, 317, 15
+    PUSHBUTTON "取消", IDCANCEL, 172, 168, 60, 21
+    DEFPUSHBUTTON "验证并试用", IDOK, 238, 168, 92, 21
+END
+IDD_CONFIRM DIALOGEX 0, 0, 320, 181
+STYLE DS_SETFONT | DS_CENTER | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "PinGate  ·  启用前确认"
+FONT 10, "Microsoft YaHei UI", 400, 0, 134
+BEGIN
+    LTEXT "启用手动锁屏保护", ID_HEADING, 15, 11, 300, 20
+    LTEXT "只有 PinGate 主窗口运行时，才会在锁屏界面隐藏原 PIN，要求 PIN 和手机码。退出、注销或重启后恢复普通登录。", ID_BODY, 15, 36, 290, 31
+    LTEXT "", ID_RESULT, 15, 70, 290, 29
+    AUTOCHECKBOX "我已验证没打开软件时，普通 PIN 可直接解锁。", ID_ALTLOGIN, 15, 102, 292, 16
+    AUTOCHECKBOX "我已验证手机入口取消后仍锁定，输入新手机码能解锁。", ID_ACK, 15, 119, 292, 21, BS_MULTILINE
+    DEFPUSHBUTTON "取消", IDCANCEL, 150, 149, 67, 21
+    PUSHBUTTON "启用保护", IDOK, 224, 149, 81, 21
+END
+
+IDD_RUNTIME DIALOGEX 0, 0, 294, 170
+STYLE DS_SETFONT | DS_CENTER | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX
+CAPTION "PinGate  ·  手动锁屏保护"
+FONT 10, "Microsoft YaHei UI", 400, 0, 134
+BEGIN
+    ICON IDI_APP, -1, 16, 14, 24, 24
+    LTEXT "锁屏二步验证", ID_HEADING, 44, 10, 234, 20
+    LTEXT "Windows PIN    /    Microsoft Authenticator", -1, 45, 31, 236, 14
+    CONTROL "", ID_DIVIDER, "Static", SS_ETCHEDHORZ, 16, 48, 262, 1
+    LTEXT "正在检查组件", ID_BADGE, 16, 58, 262, 15
+    LTEXT "", ID_BODY, 16, 78, 262, 30
+    LTEXT "最小化继续运行。退出或重启后，普通 PIN 即可解锁。", ID_DETAIL, 16, 111, 262, 19
+    PUSHBUTTON "管理设置", ID_MANAGE, 16, 135, 81, 22
+    PUSHBUTTON "退出", IDCANCEL, 123, 135, 65, 22
+    DEFPUSHBUTTON "最小化", ID_MINIMIZE, 194, 135, 84, 22
+END

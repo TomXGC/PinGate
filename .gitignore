@@ -1,0 +1,25 @@
+# The installation and local verification notes belong to this PC.
+/本机试用记录.md
+/验证记录.md
+/.local/
+/build/
+/release/*
+!/release/先读我.txt
+*.zip
+*.exe
+*.dll
+*.obj
+*.res
+*.pdb
+*.ilk
+*.log
+*.hiv
+*.pgm
+*.pfx
+*.key
+*.pem
+.env
+.env.*
+.vs/
+__pycache__/
+*.pyc
